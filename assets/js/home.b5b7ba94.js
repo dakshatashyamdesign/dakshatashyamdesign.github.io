@@ -453,7 +453,7 @@ const gtabs = [...gridSec.querySelectorAll('[role="tab"]')];
     setTimeout(()=> centre(t, smooth()), 720);          // again once the new cards have settled in
   }));
 })();
-const GCOUNT = { featured:7, branding:3, packaging:3, game:1, ui:1, illustrations:5, photography:1 };
+const GCOUNT = { featured:7, branding:3, packaging:3, game:1, ui:2, illustrations:5, photography:1 };
 const GLABEL = { featured:'Featured', branding:'Branding', packaging:'Packaging', game:'Game design', ui:'UI design', illustrations:'Illustrations', photography:'Photography' };
 const TONES = ['10%','14%','8%','18%','12%','55%','11%','16%','85%','9%'];
 let gCat = 'featured', gSeen = false;
@@ -531,6 +531,11 @@ const UNSENE = { name:'UNSENE: UI Design', href:'unsene/',
                  wide:'assets/img/work-unsene-wide.v2.webp', ww:1400, wh:960,
                  alt:'UNSENE: the lime eye-shaped UNSENE logo on a blue grid with app screens for the Bomb List, a flea-market Sene and the home feed on a red starburst' };
 
+const VERTIQ = { name:'VERTIQ: UI Design', href:'vertiq/',
+                 img:'assets/img/work-vertiq.webp', w:820, h:1052,
+                 wide:'assets/img/work-vertiq-wide.webp', ww:1400, wh:960,
+                 alt:'VERTIQ: the lime VERTIQ logo above hands holding a rugged tablet showing the vertical farm control dashboard, with pills reading Walk the farm in 3D and P0 Harvest ready' };
+
 const CHUMMA = { name:'Chumma Chew: Packaging and Branding', href:'chumma/',
                  img:'assets/img/work-chumma.cdb13435.webp', w:820, h:1052,             // wheel view (portrait)
                  wide:'assets/img/work-chumma-wide.b9bff23e.webp', ww:1400, wh:960,      // grid view (landscape)
@@ -553,7 +558,7 @@ const CHUMMA_PACK = Object.assign({}, CHUMMA, {
                  alt:'Chumma Chew mockup: the red retro gum pack standing on a green table among friends on their phones, a cassette, sunglasses and snacks' });
 const POPPIN_FEAT = Object.assign({}, POPPIN, {           // Featured grid: wordmark centred so the card never cuts it off
                  wide:'assets/img/work-poppin-feat.webp', ww:1200, wh:1200 });
-const LIVE = { 'featured-01': WHISPERS, 'featured-02': POPPIN_FEAT, 'featured-03': CHUMMA_PACK, 'featured-04': UNSENE, 'featured-05': EGGSTA, 'featured-06': KARNAN, 'featured-07': BLACKHOLE, 'branding-01': POPPIN_BRAND, 'branding-02': TILLY, 'branding-03': RUINS, 'packaging-01': CHUMMA_PACK, 'packaging-02': EGGSTA, 'packaging-03': POPPIN_PACK, 'game-01': WHISPERS, 'ui-01': UNSENE, 'illustrations-01': SEWN, 'illustrations-02': KARNAN, 'illustrations-03': ALONE, 'illustrations-04': PENCIL, 'illustrations-05': PAINTINGS, 'photography-01': PHOTOGRAPHY };
+const LIVE = { 'featured-01': WHISPERS, 'featured-02': POPPIN_FEAT, 'featured-03': CHUMMA_PACK, 'featured-04': UNSENE, 'featured-05': EGGSTA, 'featured-06': KARNAN, 'featured-07': BLACKHOLE, 'branding-01': POPPIN_BRAND, 'branding-02': TILLY, 'branding-03': RUINS, 'packaging-01': CHUMMA_PACK, 'packaging-02': EGGSTA, 'packaging-03': POPPIN_PACK, 'game-01': WHISPERS, 'ui-01': UNSENE, 'ui-02': VERTIQ, 'illustrations-01': SEWN, 'illustrations-02': KARNAN, 'illustrations-03': ALONE, 'illustrations-04': PENCIL, 'illustrations-05': PAINTINGS, 'photography-01': PHOTOGRAPHY };
 /* grid view: a modular grid. Columns share one top and bottom line; inside a column the cards
    take different heights on a 24-row module, alternating short-then-tall and tall-then-short. */
 const GMOD = { 1:[[24]], 2:[[9,15],[15,9]], 3:[[7,10,7],[10,7,7]], 4:[[5,7,7,5],[7,5,5,7]] };
