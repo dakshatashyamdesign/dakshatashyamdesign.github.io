@@ -454,7 +454,7 @@ const gtabs = [...gridSec.querySelectorAll('[role="tab"]')];
   }));
 })();
 const GCOUNT = { featured:7, branding:3, packaging:3, game:1, ui:2, illustrations:5, photography:1 };
-const GLABEL = { featured:'Featured', branding:'Branding', packaging:'Packaging', game:'Game design', ui:'UI design', illustrations:'Illustrations', photography:'Photography' };
+const GLABEL = { featured:'Featured', branding:'Branding', packaging:'Packaging', game:'Game design', ui:'UI/UX design', illustrations:'Illustrations', photography:'Photography' };
 const TONES = ['10%','14%','8%','18%','12%','55%','11%','16%','85%','9%'];
 let gCat = 'featured', gSeen = false;
 
@@ -526,12 +526,12 @@ const PHOTOGRAPHY = { name:'Photography', href:'photography/',
                  wide:'assets/img/work-photography-wide.ab384b1c.webp', ww:1400, wh:960,
                  alt:'Photography: black and white photographs of a resting leopard, the carved tower of Brihadesvara Temple at night, and terraced fields at Kumbur, Kodaikanal' };
 
-const UNSENE = { name:'UNSENE: UI Design', href:'unsene/',
+const UNSENE = { name:'UNSENE: UI/UX Design', href:'unsene/',
                  img:'assets/img/work-unsene.v2.webp', w:820, h:1052,
                  wide:'assets/img/work-unsene-wide.v2.webp', ww:1400, wh:960,
                  alt:'UNSENE: the lime eye-shaped UNSENE logo on a blue grid with app screens for the Bomb List, a flea-market Sene and the home feed on a red starburst' };
 
-const VERTIQ = { name:'VERTIQ: UI Design', href:'vertiq/',
+const VERTIQ = { name:'VERTIQ: UI/UX Design', href:'vertiq/',
                  img:'assets/img/work-vertiq.webp', w:820, h:1052,
                  wide:'assets/img/work-vertiq-wide.webp', ww:1400, wh:960,
                  alt:'VERTIQ: the lime VERTIQ logo above hands holding a rugged tablet showing the vertical farm control dashboard, with pills reading Walk the farm in 3D and P0 Harvest ready' };
