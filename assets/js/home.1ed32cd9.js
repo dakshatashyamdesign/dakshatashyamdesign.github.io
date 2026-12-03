@@ -533,7 +533,7 @@ const UNSENE = { name:'UNSENE: UI/UX Design', href:'unsene/',
 
 const VERTIQ = { name:'VERTIQ: UI/UX Design and 3D Walk-in', href:'vertiq/',
                  img:'assets/img/work-vertiq.v2.webp', w:820, h:1052,
-                 wide:'assets/img/work-vertiq-wide.v2.webp', ww:1400, wh:960,
+                 wide:'assets/img/work-vertiq-wide.v3.webp', ww:1400, wh:960,
                  alt:'VERTIQ: the lime VERTIQ logo and the words UI/UX design + 3D walk-in on a deep green grid, above three tablet screens of the farm control console fanned over a tilted lime slab' };
 
 const CHUMMA = { name:'Chumma Chew: Packaging and Branding', href:'chumma/',
