@@ -527,8 +527,8 @@ const PHOTOGRAPHY = { name:'Photography', href:'photography/',
                  alt:'Photography: black and white photographs of a resting leopard, the carved tower of Brihadesvara Temple at night, and terraced fields at Kumbur, Kodaikanal' };
 
 const UNSENE = { name:'UNSENE: UI Design', href:'unsene/',
-                 img:'assets/img/work-unsene.webp', w:820, h:1052,
-                 wide:'assets/img/work-unsene-wide.webp', ww:1400, wh:960,
+                 img:'assets/img/work-unsene.v2.webp', w:820, h:1052,
+                 wide:'assets/img/work-unsene-wide.v2.webp', ww:1400, wh:960,
                  alt:'UNSENE: the lime eye-shaped UNSENE logo on a blue grid with app screens for the Bomb List, a flea-market Sene and the home feed on a red starburst' };
 
 const CHUMMA = { name:'Chumma Chew: Packaging and Branding', href:'chumma/',
