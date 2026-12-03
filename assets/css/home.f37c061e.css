@@ -505,9 +505,9 @@ body{font-family:var(--body)}
 #hero .de{font-size:calc(1.6*var(--u)) !important; left:calc(50% + 4.1*var(--u)) !important; top:calc(50% - 7.3*var(--u)) !important; color:#fff !important}
 #hero .pitch{left:calc(50% - 18.4*var(--u)) !important; top:calc(50% + 17.9*var(--u)) !important; width:calc(43*var(--u)); white-space:normal !important;
   font-size:calc(1.37*var(--u)) !important; line-height:1.35 !important; color:#fff}
-/* zoomquilt: the four services stacked, no pill */
+/* zoomquilt: the five services stacked, no pill */
 .tw.tw-all{border:0; background:none; -webkit-backdrop-filter:none; backdrop-filter:none; padding:0; max-width:none; white-space:nowrap;
-  font-family:var(--head); font-weight:400; font-size:clamp(14px, 1.3vw, 26px); line-height:4.1; color:#F6E3CF; letter-spacing:.02em}
+  font-family:var(--head); font-weight:400; font-size:clamp(14px, 1.3vw, 26px); line-height:3.3; color:#F6E3CF; letter-spacing:.02em}
 .tw.tw-all span{display:block}
 /* philosophy */
 #hero .philo{left:calc(50% - 43.5*var(--u)) !important; top:calc(50% - 18.4*var(--u)) !important; width:min(24*var(--u), 40vw) !important}
@@ -950,3 +950,10 @@ footer{position:relative; z-index:2; margin-top:5rem; font-size:.85rem; color:va
   #grid .gtabs button[aria-selected="true"] .tl .b{color:#FFF3EC}
   #grid .gtabs button:focus-visible{outline:2px solid #D42A1F; outline-offset:2px}
 }
+
+/* UI/UX grid: portrait cover on tall cards (fitCovers in home.js) */
+#grid.gridmode .autofit .gcard.port .gfill .cv-wide{display:none}
+#grid.gridmode .autofit .gcard.port .gfill .cv-tall{display:block}
+#grid .gfill .cv-blur{display:none}
+#grid.gridmode .autofit .gcard.port.fitc .gfill .cv-blur{display:block;filter:blur(22px) saturate(1.1);transform:scale(1.25)}
+#grid.gridmode .autofit .gcard.port.fitc .gfill .cv-tall{object-fit:contain;z-index:1}

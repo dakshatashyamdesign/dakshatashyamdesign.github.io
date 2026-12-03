@@ -562,7 +562,7 @@ const LIVE = { 'featured-01': WHISPERS, 'featured-02': POPPIN_FEAT, 'featured-03
 /* grid view: a modular grid. Columns share one top and bottom line; inside a column the cards
    take different heights on a 24-row module, alternating short-then-tall and tall-then-short. */
 const GMOD = { 1:[[24]], 2:[[9,15],[15,9]], 3:[[7,10,7],[10,7,7]], 4:[[5,7,7,5],[7,5,5,7]] };
-const GPLAN = { illustrations:{ 3:[1,2,2], 2:[1,4] } };   // Sewn Into Silence (Athena) takes a whole column
+const GPLAN = { illustrations:{ 3:[1,2,2], 2:[1,4] }, ui:{ 2:[2] } };   // UI/UX: on narrow screens the two cards stack in one column   // Sewn Into Silence (Athena) takes a whole column
 function gridModules(n, cat){
   gtrack.classList.toggle('solo', n === 1);                 // one project: one big card filling the space
   const cards = [...gtrack.querySelectorAll('.gcard')];
@@ -588,7 +588,8 @@ function buildGrid(cat){
     const id = String(i).padStart(2,'0'), slot = `${cat}-${id}`, live = LIVE[slot];
     const name = live ? live.name : `${GLABEL[cat]} ${id}`;
     const cover = live ? `<img class="cv-tall" src="${live.img}" alt="${live.alt}" width="${live.w}" height="${live.h}" loading="lazy" decoding="async">`
-      + (live.wide ? `<img class="cv-wide" src="${live.wide}" alt="" width="${live.ww}" height="${live.wh}" loading="lazy" decoding="async">` : '') : '';
+      + (live.wide ? `<img class="cv-wide" src="${live.wide}" alt="" width="${live.ww}" height="${live.wh}" loading="lazy" decoding="async">` : '')
+      + (cat === 'ui' ? `<img class="cv-blur" src="${live.img}" alt="" aria-hidden="true" loading="lazy" decoding="async">` : '') : '';
     html += `<figure class="gcard${live ? ' live' : ''}" tabindex="0" data-slot="${slot}"${live ? ` data-href="${live.href}" role="link"` : ''} aria-label="${live ? name + ', open case study' : name + ', empty slot'}">
       <figcaption class="gcap"><span class="scr" data-text="${name.toUpperCase()}">${name.toUpperCase()}</span></figcaption>
       <div class="gimg"><div class="gfill" style="--tone:${TONES[(i-1) % TONES.length]}">${cover}</div><span class="gnum">${id}</span></div></figure>`;
@@ -596,6 +597,7 @@ function buildGrid(cat){
   gtrack.innerHTML = html;
   gtrack.style.margin = GCOUNT[cat] === 1 ? '0 auto' : '';
   gridModules(GCOUNT[cat], cat);   // a lone card sits in the middle of the row
+  gtrack.classList.toggle('autofit', cat === 'ui'); requestAnimationFrame(fitCovers);
   gcount.textContent = `${String(GCOUNT[cat]).padStart(2,'0')} project${GCOUNT[cat] === 1 ? '' : 's'}`;
   gtrack.querySelectorAll('.gcard').forEach(card=>{
     const cap = card.querySelector('.scr');
@@ -604,6 +606,19 @@ function buildGrid(cat){
     card.addEventListener('pointerleave', idleInfo); card.addEventListener('blur', idleInfo);
   });
 }
+/* UI/UX cards: tall cards show the portrait cover, wide cards the landscape one, so the logos are never cropped */
+function fitCovers(){
+  if(!gtrack.classList.contains('autofit')) return;
+  gtrack.querySelectorAll('.gcard').forEach(card=>{
+    const g = card.querySelector('.gimg');
+    if(!g.offsetWidth || !g.offsetHeight) return;
+    const a = g.offsetWidth / g.offsetHeight, port = a < 1.1;
+    card.classList.toggle('port', port);
+    card.classList.toggle('fitc', port && a / (820/1052) < .78);   // too thin to crop safely: show the whole cover over a blurred copy
+  });
+}
+const fitRO = new ResizeObserver(()=> fitCovers());
+new MutationObserver(()=> gtrack.querySelectorAll('.gimg').forEach(g=> fitRO.observe(g))).observe(gtrack, {childList:true});
 function revealCards(){
   const cards = [...gtrack.querySelectorAll('.gcard')];
   cards.forEach((c,i)=>{ c.style.transitionDelay = ''; c.querySelector('.gimg').style.transitionDelay = (i*70)+'ms';
