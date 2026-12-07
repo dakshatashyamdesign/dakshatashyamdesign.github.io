@@ -957,3 +957,14 @@ footer{position:relative; z-index:2; margin-top:5rem; font-size:.85rem; color:va
 #grid .gfill .cv-blur{display:none}
 #grid.gridmode .autofit .gcard.port.fitc .gfill .cv-blur{display:block;filter:blur(22px) saturate(1.1);transform:scale(1.25)}
 #grid.gridmode .autofit .gcard.port.fitc .gfill .cv-tall{object-fit:contain;z-index:1}
+
+/* large screens: the logo grows with the screen, so the nav text, the Sound switch and the Work header
+   grow with it, and the Work header always starts below the logo (it used to slide under it past ~1900px) */
+@media (min-width:761px){
+  .nav ul{gap:max(32px, 2.3*var(--u))}
+  .nav ul a, #daxMusic{font-size:max(.95rem, 1.1*var(--u))}
+  #daxMusic .bars{height:max(13px, .9*var(--u))}
+  #grid .ghead{padding-top:calc(env(safe-area-inset-top,0px) + max(86px, 6.4*var(--u)))}
+  #grid .ginfo, #grid .gtabs button{font-size:max(12px, .86*var(--u))}
+  #grid .gview button{font-size:max(11px, .78*var(--u))}
+}
